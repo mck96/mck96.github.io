@@ -253,121 +253,40 @@ footer {
 }
 
 .project-card-media {
-  position: relative;
-  width: 100%;
+  display: flex;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.project-card-media .placeholder-icon {
+  font-size: 2.5rem;
+  color: var(--text-light);
+  opacity: 0.4;
+  padding: 3rem;
+  text-align: center;
+}
+
+.media-item {
+  flex: 1;
+  min-width: 0;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--bg-alt);
 }
 
-.carousel-track {
-  display: flex;
-  height: 100%;
-  transition: transform 0.35s ease;
-}
-
-.carousel-slide {
-  min-width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-alt);
-}
-
-.carousel-slide img {
+.media-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
-.carousel-slide video {
+.media-item video {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
-}
-
-.carousel-slide .placeholder-icon {
-  font-size: 2.5rem;
-  color: var(--text-light);
-  opacity: 0.4;
-}
-
-.carousel-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 5;
-  font-size: 0.9rem;
-  color: var(--text);
-  transition: all var(--transition);
-}
-
-.carousel-nav:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
-.project-card:hover .carousel-nav,
-.project-card-media:hover .carousel-nav {
-  display: flex;
-}
-
-.carousel-nav.prev {
-  left: 6px;
-}
-
-.carousel-nav.next {
-  right: 6px;
-}
-
-.carousel-dots {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 5px;
-  z-index: 5;
-}
-
-.carousel-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: all var(--transition);
-}
-
-.carousel-dot.active {
-  background: #fff;
-  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.2);
-}
-
-.video-badge {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
-  font-size: 0.65rem;
-  padding: 2px 6px;
-  border-radius: 3px;
-  z-index: 5;
-  pointer-events: none;
 }
 
 .project-card-body {
