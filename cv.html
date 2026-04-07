@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mck96 - CV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">mck96</a>
+      <button class="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="cv.html">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="cv-container">
+      <div class="cv-toolbar">
+        <a href="assets/cv.pdf" download="mck96_CV.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </a>
+      </div>
+      <div id="cv-viewer">
+        <iframe class="cv-frame" src="assets/cv.pdf" title="CV" id="cv-iframe"></iframe>
+      </div>
+      <div id="cv-fallback" class="cv-fallback" style="display:none;">
+        <p>Unable to display PDF. Please download it instead.</p>
+        <a href="assets/cv.pdf" download="mck96_CV.pdf" class="cv-toolbar a" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1.2rem;background:var(--primary);color:#fff;border-radius:var(--radius);font-weight:500;">
+          Download CV
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 mck96. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      var iframe = document.getElementById('cv-iframe');
+      var fallback = document.getElementById('cv-fallback');
+      var viewer = document.getElementById('cv-viewer');
+
+      iframe.addEventListener('error', function () {
+        viewer.style.display = 'none';
+        fallback.style.display = 'block';
+      });
+
+      iframe.addEventListener('load', function () {
+        try {
+          var doc = iframe.contentDocument || iframe.contentWindow.document;
+          if (doc && doc.body && doc.body.innerHTML === '') {
+            viewer.style.display = 'none';
+            fallback.style.display = 'block';
+          }
+        } catch (e) {
+          // cross-origin - PDF loaded fine in iframe, just keep it
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
