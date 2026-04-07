@@ -12,7 +12,7 @@
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
   --radius: 8px;
-  --max-width: 1100px;
+  --max-width: 1400px;
   --transition: 0.2s ease;
 }
 
@@ -240,30 +240,32 @@ footer {
 
 .projects-grid {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
 .project-card {
-  flex: 1 1 340px;
-  max-width: 400px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   transition: all var(--transition);
   background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
 .project-card:hover {
   box-shadow: var(--shadow-lg);
   border-color: var(--primary-light);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
 .project-card-media {
   position: relative;
   width: 100%;
-  height: 200px;
+  aspect-ratio: 16 / 9;
   background: var(--bg-alt);
   overflow: hidden;
 }
@@ -379,19 +381,18 @@ footer {
 }
 
 .project-card-body {
-  padding: 1rem 1.25rem;
-}
-
-.project-card-body:first-child {
-  padding-bottom: 0.5rem;
+  padding: 1.25rem 1.5rem;
 }
 
 .project-card-body:last-child {
-  padding-top: 0.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .project-card-body h3 {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 600;
   margin-bottom: 0;
   overflow: hidden;
@@ -408,13 +409,10 @@ footer {
 
 .project-card-body p {
   color: var(--text-light);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-bottom: 0.75rem;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.7;
+  flex: 1;
 }
 
 .project-card-meta {
@@ -554,8 +552,11 @@ footer {
     display: block;
   }
 
-  .project-card {
-    flex: 1 1 280px;
-    max-width: 100%;
+  .projects-grid {
+    gap: 2rem;
+  }
+
+  .project-card-media {
+    aspect-ratio: 16 / 10;
   }
 }
