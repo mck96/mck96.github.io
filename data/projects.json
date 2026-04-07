@@ -7,7 +7,9 @@
     "language": "Kotlin",
     "stargazers_count": 0,
     "updated_at": "2025-01-01T00:00:00Z",
-    "image": ""
+    "media": [
+      "assets/images/launcher.png"
+    ]
   },
   {
     "name": "Pilot-Stress-Analysis-with-ROS-2-Deep-Learning",
@@ -17,6 +19,9 @@
     "language": "Python",
     "stargazers_count": 0,
     "updated_at": "2025-01-01T00:00:00Z",
-    "image": ""
+    "media": [
+      "assets/images/pilot-stress.png",
+      "assets/images/pilot-stress-demo.mp4"
+    ]
   }
 ]

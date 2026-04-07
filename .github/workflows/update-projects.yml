@@ -4,10 +4,6 @@ on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/update-projects.yml'
 
 jobs:
   update-projects:
@@ -19,34 +15,52 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch repos from GitHub API
+      - name: Fetch repos and update projects.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           USERNAME="mck96"
-          EXCLUDE='["mck96.github.io"]'
 
-          REPOS=$(gh api "users/$USERNAME/repos?type=public&sort=updated&per_page=100" \
-            --jq ".[] | select(.fork == false) | select(.name as \$n | $EXCLUDE | index(\$n) | not)")
+          gh api "users/$USERNAME/repos?type=public&sort=updated&per_page=100" \
+            --jq '.[] | select(.fork == false) | select(.name != "mck96.github.io")' > /tmp/api_repos.json
 
-          echo "$REPOS" | jq -s '.' | jq \
-            '[.[] | {
-              name: .name,
-              full_name: .full_name,
-              description: .description,
-              html_url: .html_url,
-              language: .language,
-              stargazers_count: .stargazers_count,
-              updated_at: .updated_at,
-              image: (if (.name | test("Launcher")) then "assets/images/launcher.png"
-                       elif (.name | test("Pilot|Stress|ROS")) then "assets/images/pilot-stress.png"
-                       else "" end)
-            }]' > data/projects.json
+          jq -s '[.[] | {
+            name: .name,
+            full_name: .full_name,
+            description: .description,
+            html_url: .html_url,
+            language: .language,
+            stargazers_count: .stargazers_count,
+            updated_at: .updated_at,
+            media: []
+          }]' /tmp/api_repos.json > /tmp/api_projects.json
+
+          if [ -f data/projects.json ]; then
+            jq -s '
+              .[0] as $existing |
+              .[1] as $api |
+              ($existing | map(.full_name)) as $existing_names |
+              ($api | map(select(.full_name as $n | $existing_names | index($n) | not))) as $new_from_api |
+              ($existing | map(
+                . as $item |
+                if $item.full_name then
+                  ($api | map(select(.full_name == $item.full_name)) | first) as $match |
+                  if $match then
+                    $match * {media: $item.media}
+                  else $item end
+                else $item end
+              )) as $updated_existing |
+              $updated_existing + $new_from_api
+            ' data/projects.json /tmp/api_projects.json > /tmp/merged.json
+            cp /tmp/merged.json data/projects.json
+          else
+            cp /tmp/api_projects.json data/projects.json
+          fi
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/projects.json
-          git diff --cached --quiet || git commit -m "chore: update projects data"
+          git diff --cached --quiet || git commit -m "chore: update projects data [skip ci]"
           git push

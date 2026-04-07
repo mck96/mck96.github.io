@@ -24,8 +24,12 @@
   <main>
     <div class="section">
       <h2>Projects</h2>
-      <div id="projects-container" class="projects-grid">
-        <div class="loading"></div>
+      <div class="projects-scroll-wrapper">
+        <button class="scroll-btn left" id="scroll-left" aria-label="Scroll left">&#8249;</button>
+        <div id="projects-container" class="projects-scroll">
+          <div class="loading"></div>
+        </div>
+        <button class="scroll-btn right" id="scroll-right" aria-label="Scroll right">&#8250;</button>
       </div>
     </div>
   </main>
@@ -40,38 +44,84 @@
       var container = document.getElementById('projects-container');
 
       var langColors = {
-        Python: '#3572A5',
-        Kotlin: '#A97BFF',
-        JavaScript: '#f1e05a',
-        TypeScript: '#3178c6',
-        'C++': '#f34b7d',
-        C: '#555555',
-        Java: '#b07219',
-        Go: '#00ADD8',
-        Rust: '#dea584',
-        Shell: '#89e051',
-        HTML: '#e34c26',
-        CSS: '#563d7c',
+        Python: '#3572A5', Kotlin: '#A97BFF', JavaScript: '#f1e05a',
+        TypeScript: '#3178c6', 'C++': '#f34b7d', C: '#555555',
+        Java: '#b07219', Go: '#00ADD8', Rust: '#dea584',
+        Shell: '#89e051', HTML: '#e34c26', CSS: '#563d7c',
       };
+
+      function getMediaType(src) {
+        if (!src) return 'none';
+        var ext = src.split('.').pop().toLowerCase().split('?')[0];
+        if (['mp4', 'webm', 'ogg', 'mov'].indexOf(ext) !== -1) return 'video';
+        return 'image';
+      }
+
+      function getMediaList(project) {
+        if (project.media && project.media.length > 0) return project.media;
+        if (project.image) return [project.image];
+        return [];
+      }
+
+      function buildSlideHtml(src) {
+        var type = getMediaType(src);
+        if (type === 'video') {
+          return (
+            '<div class="carousel-slide">' +
+              '<video src="' + src + '" muted loop playsinline preload="metadata"></video>' +
+              '<span class="video-badge">VIDEO</span>' +
+            '</div>'
+          );
+        }
+        return '<div class="carousel-slide"><img src="' + src + '" alt="project media"></div>';
+      }
 
       function renderProjects(projects) {
         if (!projects || projects.length === 0) {
-          container.innerHTML = '<p style="color:var(--text-light);">No projects found.</p>';
+          container.innerHTML = '<p style="color:var(--text-light);padding:2rem;">No projects found. Add repos to data/projects.json.</p>';
           return;
         }
 
-        container.innerHTML = projects.map(function (project) {
+        container.innerHTML = projects.map(function (project, idx) {
           var langColor = langColors[project.language] || '#8b8b8b';
           var updated = new Date(project.updated_at).toLocaleDateString('en-US', {
             year: 'numeric', month: 'short', day: 'numeric'
           });
-          var imageHtml = project.image
-            ? '<img src="' + project.image + '" alt="' + project.name + '">'
-            : '<div class="placeholder-icon">&#128187;</div>';
+          var media = getMediaList(project);
+
+          var mediaHtml;
+          if (media.length === 0) {
+            mediaHtml = (
+              '<div class="project-card-media">' +
+                '<div class="carousel-track">' +
+                  '<div class="carousel-slide"><div class="placeholder-icon">&#128187;</div></div>' +
+                '</div>' +
+              '</div>'
+            );
+          } else if (media.length === 1) {
+            mediaHtml = (
+              '<div class="project-card-media">' +
+                '<div class="carousel-track">' + buildSlideHtml(media[0]) + '</div>' +
+              '</div>'
+            );
+          } else {
+            var slides = media.map(buildSlideHtml).join('');
+            var dots = media.map(function (_, i) {
+              return '<button class="carousel-dot' + (i === 0 ? ' active' : '') + '" data-index="' + i + '"></button>';
+            }).join('');
+            mediaHtml = (
+              '<div class="project-card-media" data-carousel="' + idx + '">' +
+                '<button class="carousel-nav prev" data-dir="-1">&#8249;</button>' +
+                '<div class="carousel-track">' + slides + '</div>' +
+                '<button class="carousel-nav next" data-dir="1">&#8250;</button>' +
+                '<div class="carousel-dots">' + dots + '</div>' +
+              '</div>'
+            );
+          }
 
           return (
             '<div class="project-card">' +
-              '<div class="project-card-image">' + imageHtml + '</div>' +
+              mediaHtml +
               '<div class="project-card-body">' +
                 '<h3><a href="' + project.html_url + '" target="_blank" rel="noopener">' + project.name + '</a></h3>' +
                 '<p>' + (project.description || 'No description provided.') + '</p>' +
@@ -88,13 +138,83 @@
             '</div>'
           );
         }).join('');
+
+        initCarousels();
+        initVideoHover();
       }
+
+      function initCarousels() {
+        var carousels = document.querySelectorAll('[data-carousel]');
+        carousels.forEach(function (el) {
+          var track = el.querySelector('.carousel-track');
+          var dots = el.querySelectorAll('.carousel-dot');
+          var totalSlides = track.children.length;
+          var current = 0;
+
+          function goTo(index) {
+            current = ((index % totalSlides) + totalSlides) % totalSlides;
+            track.style.transform = 'translateX(-' + (current * 100) + '%)';
+            dots.forEach(function (d, i) {
+              d.classList.toggle('active', i === current);
+            });
+            pauseAllVideos(el);
+            var slide = track.children[current];
+            var vid = slide.querySelector('video');
+            if (vid) vid.play();
+          }
+
+          el.querySelector('.carousel-nav.prev').addEventListener('click', function (e) {
+            e.stopPropagation();
+            goTo(current - 1);
+          });
+
+          el.querySelector('.carousel-nav.next').addEventListener('click', function (e) {
+            e.stopPropagation();
+            goTo(current + 1);
+          });
+
+          dots.forEach(function (dot) {
+            dot.addEventListener('click', function (e) {
+              e.stopPropagation();
+              goTo(parseInt(dot.dataset.index));
+            });
+          });
+        });
+      }
+
+      function pauseAllVideos(el) {
+        el.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      }
+
+      function initVideoHover() {
+        var cards = document.querySelectorAll('.project-card');
+        cards.forEach(function (card) {
+          var videos = card.querySelectorAll('video');
+          if (videos.length === 0) return;
+
+          card.addEventListener('mouseenter', function () {
+            videos.forEach(function (v) { v.play(); });
+          });
+
+          card.addEventListener('mouseleave', function () {
+            videos.forEach(function (v) { v.pause(); });
+          });
+        });
+      }
+
+      document.getElementById('scroll-left').addEventListener('click', function () {
+        container.scrollBy({ left: -360, behavior: 'smooth' });
+      });
+
+      document.getElementById('scroll-right').addEventListener('click', function () {
+        container.scrollBy({ left: 360, behavior: 'smooth' });
+      });
 
       fetch('data/projects.json')
         .then(function (res) { return res.json(); })
         .then(renderProjects)
         .catch(function () {
-          container.innerHTML = '<p style="color:var(--text-light);">Failed to load projects.</p>';
+          container.innerHTML = '<p style="color:var(--text-light);padding:2rem;">Failed to load projects.</p>';
         });
     })();
   </script>
