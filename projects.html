@@ -24,12 +24,8 @@
   <main>
     <div class="section">
       <h2>Projects</h2>
-      <div class="projects-scroll-wrapper">
-        <button class="scroll-btn left" id="scroll-left" aria-label="Scroll left">&#8249;</button>
-        <div id="projects-container" class="projects-scroll">
-          <div class="loading"></div>
-        </div>
-        <button class="scroll-btn right" id="scroll-right" aria-label="Scroll right">&#8250;</button>
+      <div id="projects-container" class="projects-grid">
+        <div class="loading"></div>
       </div>
     </div>
   </main>
@@ -121,9 +117,11 @@
 
           return (
             '<div class="project-card">' +
-              mediaHtml +
               '<div class="project-card-body">' +
                 '<h3><a href="' + project.html_url + '" target="_blank" rel="noopener">' + project.name + '</a></h3>' +
+              '</div>' +
+              mediaHtml +
+              '<div class="project-card-body">' +
                 '<p>' + (project.description || 'No description provided.') + '</p>' +
                 '<div class="project-card-meta">' +
                   (project.language
@@ -201,14 +199,6 @@
           });
         });
       }
-
-      document.getElementById('scroll-left').addEventListener('click', function () {
-        container.scrollBy({ left: -360, behavior: 'smooth' });
-      });
-
-      document.getElementById('scroll-right').addEventListener('click', function () {
-        container.scrollBy({ left: 360, behavior: 'smooth' });
-      });
 
       fetch('data/projects.json')
         .then(function (res) { return res.json(); })

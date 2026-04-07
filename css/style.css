@@ -238,81 +238,20 @@ footer {
   color: var(--primary);
 }
 
-.projects-scroll-wrapper {
-  position: relative;
-}
-
-.projects-scroll {
+.projects-grid {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  padding: 0.5rem 0 1.5rem;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-
-.projects-scroll::-webkit-scrollbar {
-  height: 6px;
-}
-
-.projects-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.projects-scroll::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
-}
-
-.projects-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--text-light);
-}
-
-.scroll-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 10;
-  transition: all var(--transition);
-  color: var(--text);
-  font-size: 1.2rem;
-}
-
-.scroll-btn:hover {
-  background: var(--primary);
-  color: #fff;
-  border-color: var(--primary);
-}
-
-.scroll-btn.left {
-  left: -12px;
-}
-
-.scroll-btn.right {
-  right: -12px;
 }
 
 .project-card {
-  min-width: 340px;
-  max-width: 340px;
+  flex: 1 1 340px;
+  max-width: 400px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   transition: all var(--transition);
   background: var(--bg);
-  flex-shrink: 0;
 }
 
 .project-card:hover {
@@ -440,14 +379,21 @@ footer {
 }
 
 .project-card-body {
-  padding: 1.25rem;
+  padding: 1rem 1.25rem;
+}
+
+.project-card-body:first-child {
+  padding-bottom: 0.5rem;
+}
+
+.project-card-body:last-child {
+  padding-top: 0.75rem;
 }
 
 .project-card-body h3 {
   font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 0.4rem;
-  white-space: nowrap;
+  margin-bottom: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -609,11 +555,7 @@ footer {
   }
 
   .project-card {
-    min-width: 280px;
-    max-width: 280px;
-  }
-
-  .scroll-btn {
-    display: none;
+    flex: 1 1 280px;
+    max-width: 100%;
   }
 }
