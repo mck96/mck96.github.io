@@ -14,11 +14,11 @@
   {
     "name": "Pilot-Stress-Analysis-with-ROS-2-Deep-Learning",
     "full_name": "mck96/Pilot-Stress-Analysis-with-ROS-2-Deep-Learning",
-    "description": "Pilot stress analysis using ROS 2 and Deep Learning",
+    "description": null,
     "html_url": "https://github.com/mck96/Pilot-Stress-Analysis-with-ROS-2-Deep-Learning",
-    "language": "Python",
+    "language": "Jupyter Notebook",
     "stargazers_count": 0,
-    "updated_at": "2025-01-01T00:00:00Z",
+    "updated_at": "2026-04-02T18:26:27Z",
     "media": [
       "assets/images/pilot-stress.png",
       "assets/images/pilot-stress-demo.mp4"
